@@ -1,6 +1,9 @@
 from langchain_core.messages import HumanMessage
 from graph import chatbot
 
-initial_state = {"messages":[HumanMessage(content="What is the capital of India")]}
-result = chatbot.invoke(initial_state)
-print(result["messages"][-1].content)
+while True:
+    user_message = input("Type your message: ")
+    if user_message.strip().lower() in ["exit","bye","quit"]:
+        break
+    response = chatbot.invoke({"messages": [HumanMessage(content=user_message)]})
+    print("AI", response["messages"][-1].content)
