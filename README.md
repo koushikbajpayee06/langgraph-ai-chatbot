@@ -1,38 +1,41 @@
 # LangGraph AI Chatbot 🤖
 
-A production-ready AI chatbot built with **LangGraph**. This project is being developed incrementally, starting from a simple CLI chatbot and gradually evolving into a production-ready AI assistant with memory, streaming, RAG, and AI agent capabilities.
+A production-ready AI chatbot built with **LangGraph**. This project is being developed incrementally, starting from a simple CLI chatbot and gradually evolving into a production-ready AI assistant with memory, streaming, persistence, Retrieval-Augmented Generation (RAG), and AI agent capabilities.
 
 ---
 
 # 🚀 Version
 
-**Current Version:** **v1.2 – MemorySaver**
+**Current Version:** **v1.5 – Resume Conversation**
 
 ---
 
 # ✨ Features
 
-### ✅ Implemented
+## ✅ Implemented
 
 * CLI-based AI Chatbot
+* Streamlit Web UI
 * LangGraph State Management
 * Multi-turn Conversation
 * MemorySaver Checkpointer
 * Thread-based Conversation Memory
-* OpenAI Chat Model Integration
+* Resume Conversation
+* Streaming AI Responses
+* OpenAI GPT-4o Mini Integration
+* Environment Variable Configuration (`.env`)
 * Modular Project Structure
 
-### 🚧 Upcoming
+## 🚧 Upcoming
 
-* Persistence
-* Streamlit UI
-* Streaming Responses
-* Resume Conversation
+* SQLite Persistence
 * New Chat
-* SQLite Checkpointer
+* Conversation Sidebar
 * Retrieval-Augmented Generation (RAG)
 * Advanced RAG
+* Tool Calling
 * AI Agent
+* Multi-Agent Workflows
 
 ---
 
@@ -41,12 +44,13 @@ A production-ready AI chatbot built with **LangGraph**. This project is being de
 ```text
 src/
 ├── __init__.py
-├── config.py      # Environment configuration
-├── llm.py         # OpenAI model initialization
-├── state.py       # Chat state definition
-├── nodes.py       # Chat node logic
-├── graph.py       # LangGraph workflow
-└── main.py        # CLI application
+├── app.py          # Streamlit Web UI
+├── config.py       # Environment Configuration
+├── llm.py          # OpenAI Model Initialization
+├── state.py        # Chat State Definition
+├── nodes.py        # Chat Node Logic
+├── graph.py        # LangGraph Workflow
+└── main.py         # CLI Application
 ```
 
 ---
@@ -56,7 +60,8 @@ src/
 * Python
 * LangGraph
 * LangChain
-* OpenAI
+* OpenAI GPT-4o Mini
+* Streamlit
 * python-dotenv
 * uv
 
@@ -67,7 +72,7 @@ src/
 Clone the repository:
 
 ```bash
-git clone <your-repository-url>
+git clone <repository-url>
 cd <repository-name>
 ```
 
@@ -93,14 +98,16 @@ OPENAI_API_KEY=your_openai_api_key
 
 # ▶️ Run the Project
 
-```bash
-uv run python src/main.py
-```
-
-or
+## CLI Chatbot
 
 ```bash
 python src/main.py
+```
+
+## Streamlit Web UI
+
+```bash
+streamlit run src/app.py
 ```
 
 ---
@@ -115,10 +122,14 @@ This project currently demonstrates:
 * HumanMessage
 * AIMessage
 * `add_messages` Reducer
+* LangGraph Workflow
 * OpenAI Chat Model
 * MemorySaver Checkpointer
 * Thread-based Conversation Memory
 * Runtime Configuration (`thread_id`)
+* Streamlit Integration
+* Streaming Responses
+* Resume Conversation
 
 ---
 
@@ -129,27 +140,29 @@ This project currently demonstrates:
 * [x] v1.0 CLI Chatbot
 * [x] v1.1 Conversation History
 * [x] v1.2 MemorySaver Checkpointer
+* [x] v1.3 Streamlit Web UI
+* [x] v1.4 Streaming Responses
+* [x] v1.5 Resume Conversation
 
 ## 🚀 Next Milestones
 
-* [ ] v1.3 Persistence
-* [ ] v1.4 Streamlit UI
-* [ ] v1.5 Streaming Responses
-* [ ] v1.6 Resume Conversation
+* [ ] v1.6 SQLite Persistence
 * [ ] v1.7 New Chat
+* [ ] v1.8 Conversation Sidebar
 
 ## 🔥 Advanced Features
 
-* [ ] v2.0 SQLite Checkpointer
-* [ ] v2.1 Retrieval-Augmented Generation (RAG)
-* [ ] v2.2 Advanced RAG
+* [ ] v2.0 Retrieval-Augmented Generation (RAG)
+* [ ] v2.1 Advanced RAG
+* [ ] v2.2 Tool Calling
 * [ ] v3.0 AI Agent
+* [ ] v3.1 Multi-Agent Collaboration
 
 ---
 
 # 📸 Demo
 
-> Demo GIFs and screenshots will be added as the project evolves.
+Demo videos, GIFs, and screenshots will be added as the project evolves.
 
 ---
 
@@ -157,9 +170,9 @@ This project currently demonstrates:
 
 The goal of this repository is to learn **LangGraph** by building a real-world AI chatbot from scratch.
 
-Instead of building everything at once, every version introduces one new concept while keeping the codebase clean, modular, and production-ready.
+Instead of building everything at once, each version introduces one new concept while keeping the codebase clean, modular, and production-ready.
 
-This repository is intended to document the complete learning journey—from a simple CLI chatbot to an AI Agent powered by LangGraph.
+This repository documents the complete learning journey—from a simple CLI chatbot to a production-ready AI assistant powered by LangGraph.
 
 ---
 
