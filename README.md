@@ -1,12 +1,39 @@
 # LangGraph AI Chatbot 🤖
 
-A production-ready AI chatbot built with **LangGraph**. This project is being developed incrementally, starting from a simple CLI chatbot and gradually evolving into a production-ready AI assistant with memory, streaming, persistence, Retrieval-Augmented Generation (RAG), and AI agent capabilities.
+![Python](https://img.shields.io/badge/Python-3.12-blue?logo=python)
+![LangGraph](https://img.shields.io/badge/LangGraph-Latest-green)
+![LangChain](https://img.shields.io/badge/LangChain-Latest-success)
+![OpenAI](https://img.shields.io/badge/OpenAI-GPT--4o-orange?logo=openai)
+![Streamlit](https://img.shields.io/badge/Streamlit-Web%20UI-red?logo=streamlit)
+![License](https://img.shields.io/badge/License-MIT-yellow)
+
+A production-ready AI chatbot built with **LangGraph**. This project is being developed incrementally, starting from a simple CLI chatbot and evolving into a production-ready AI assistant with memory, streaming, persistence, Retrieval-Augmented Generation (RAG), and AI agent capabilities.
 
 ---
 
 # 🚀 Version
 
-**Current Version:** **v1.5 – Resume Conversation**
+**Current Version:** **v1.5 – Streaming UI (Stable MVP)**
+
+---
+
+# 📊 Project Status
+
+**Status:** 🚧 Active Development
+
+**Completed Milestone:** ✅ v1.5 – Stable MVP
+
+**Current Capabilities**
+
+* CLI Chatbot
+* Streamlit Web UI
+* Streaming Responses
+* Multi-turn Conversation
+* MemorySaver Checkpointer
+
+**Next Milestone**
+
+* SQLite Persistence
 
 ---
 
@@ -20,22 +47,73 @@ A production-ready AI chatbot built with **LangGraph**. This project is being de
 * Multi-turn Conversation
 * MemorySaver Checkpointer
 * Thread-based Conversation Memory
-* Resume Conversation
 * Streaming AI Responses
 * OpenAI GPT-4o Mini Integration
-* Environment Variable Configuration (`.env`)
 * Modular Project Structure
+* Environment Variable Configuration (`.env`)
 
 ## 🚧 Upcoming
 
-* SQLite Persistence
+* Resume Conversation
 * New Chat
-* Conversation Sidebar
+* SQLite Checkpointer
 * Retrieval-Augmented Generation (RAG)
 * Advanced RAG
 * Tool Calling
 * AI Agent
 * Multi-Agent Workflows
+
+---
+
+# 🔄 Request Flow
+
+```text
+                +----------------------+
+                |        User          |
+                +----------------------+
+                           |
+                           v
+                +----------------------+
+                |  Streamlit UI / CLI  |
+                +----------------------+
+                           |
+                           v
+                +----------------------+
+                | LangGraph StateGraph |
+                +----------------------+
+                           |
+                           v
+                +----------------------+
+                |      Chat Node       |
+                +----------------------+
+                           |
+                           v
+                +----------------------+
+                |     MemorySaver      |
+                | (Load Conversation)  |
+                +----------------------+
+                           |
+                           v
+                +----------------------+
+                |  OpenAI GPT-4o Mini  |
+                +----------------------+
+                           |
+                           v
+                +----------------------+
+                |  Streaming Response  |
+                +----------------------+
+                           |
+                           v
+                +----------------------+
+                |     MemorySaver      |
+                | (Save Conversation)  |
+                +----------------------+
+                           |
+                           v
+                +----------------------+
+                |        User          |
+                +----------------------+
+```
 
 ---
 
@@ -57,26 +135,28 @@ src/
 
 # 🛠️ Tech Stack
 
-* Python
-* LangGraph
-* LangChain
-* OpenAI GPT-4o Mini
-* Streamlit
-* python-dotenv
-* uv
+| Category        | Technology         |
+| --------------- | ------------------ |
+| Language        | Python             |
+| Framework       | LangGraph          |
+| AI Framework    | LangChain          |
+| LLM             | OpenAI GPT-4o Mini |
+| UI              | Streamlit          |
+| Configuration   | python-dotenv      |
+| Package Manager | uv                 |
 
 ---
 
 # 📦 Installation
 
-Clone the repository:
+Clone the repository
 
 ```bash
 git clone <repository-url>
 cd <repository-name>
 ```
 
-Install dependencies:
+Install dependencies
 
 ```bash
 uv sync
@@ -88,7 +168,7 @@ or
 pip install -r requirements.txt
 ```
 
-Create a `.env` file:
+Create a `.env` file
 
 ```env
 OPENAI_API_KEY=your_openai_api_key
@@ -98,7 +178,13 @@ OPENAI_API_KEY=your_openai_api_key
 
 # ▶️ Run the Project
 
-## CLI Chatbot
+## CLI Version
+
+```bash
+uv run python src/main.py
+```
+
+or
 
 ```bash
 python src/main.py
@@ -127,9 +213,8 @@ This project currently demonstrates:
 * MemorySaver Checkpointer
 * Thread-based Conversation Memory
 * Runtime Configuration (`thread_id`)
-* Streamlit Integration
 * Streaming Responses
-* Resume Conversation
+* Streamlit Integration
 
 ---
 
@@ -140,39 +225,107 @@ This project currently demonstrates:
 * [x] v1.0 CLI Chatbot
 * [x] v1.1 Conversation History
 * [x] v1.2 MemorySaver Checkpointer
-* [x] v1.3 Streamlit Web UI
+* [x] v1.3 Streamlit UI
 * [x] v1.4 Streaming Responses
-* [x] v1.5 Resume Conversation
+* [x] v1.5 Stable MVP
 
 ## 🚀 Next Milestones
 
-* [ ] v1.6 SQLite Persistence
+* [ ] v1.6 Resume Conversation
 * [ ] v1.7 New Chat
-* [ ] v1.8 Conversation Sidebar
+* [ ] v1.8 SQLite Persistence
 
 ## 🔥 Advanced Features
 
-* [ ] v2.0 Retrieval-Augmented Generation (RAG)
-* [ ] v2.1 Advanced RAG
-* [ ] v2.2 Tool Calling
+* [ ] v2.0 SQLite Checkpointer
+* [ ] v2.1 Retrieval-Augmented Generation (RAG)
+* [ ] v2.2 Advanced RAG
+* [ ] v2.3 Tool Calling
 * [ ] v3.0 AI Agent
 * [ ] v3.1 Multi-Agent Collaboration
 
 ---
 
-# 📸 Demo
+# 🗺️ Development Timeline
 
-Demo videos, GIFs, and screenshots will be added as the project evolves.
+| Version | Feature              |
+| ------- | -------------------- |
+| ✅ v1.0  | CLI Chatbot          |
+| ✅ v1.1  | Conversation History |
+| ✅ v1.2  | MemorySaver          |
+| ✅ v1.3  | Streamlit UI         |
+| ✅ v1.4  | Streaming Responses  |
+| ✅ v1.5  | Stable MVP           |
+| 🔜 v1.6 | Resume Conversation  |
+| 🔜 v1.7 | New Chat             |
+| 🔜 v1.8 | SQLite Persistence   |
+| 🔜 v2.0 | RAG                  |
+| 🔜 v2.1 | Advanced RAG         |
+| 🔜 v2.2 | Tool Calling         |
+| 🔜 v3.0 | AI Agent             |
 
 ---
 
-# 🎯 Learning Goal
+# 🧪 Testing
 
-The goal of this repository is to learn **LangGraph** by building a real-world AI chatbot from scratch.
+The application has been manually validated for:
 
-Instead of building everything at once, each version introduces one new concept while keeping the codebase clean, modular, and production-ready.
+* ✅ CLI Chatbot
+* ✅ Streamlit Web UI
+* ✅ Multi-turn Conversation
+* ✅ Streaming Responses
+* ✅ MemorySaver Checkpointer
+* ✅ OpenAI Authentication
+* ✅ Environment Variable Configuration
+* ✅ GitHub Secret Protection Compliance
 
-This repository documents the complete learning journey—from a simple CLI chatbot to a production-ready AI assistant powered by LangGraph.
+---
+
+# 📸 Demo
+
+## CLI Chatbot
+
+> Coming Soon
+
+## Streamlit Web UI
+
+> Coming Soon
+
+## Streaming Responses
+
+> Coming Soon
+
+---
+
+# 🎯 Learning Goals
+
+This repository is designed to learn **LangGraph** through hands-on development of a real-world AI chatbot.
+
+Instead of building everything at once, each version introduces one new concept while keeping the codebase modular, maintainable, and production-ready.
+
+The final objective is to build an AI assistant capable of:
+
+* Persistent Memory
+* Retrieval-Augmented Generation (RAG)
+* Advanced RAG Pipelines
+* Tool Calling
+* Multi-Agent Collaboration
+* AI Agent Workflows
+
+---
+
+# 🚀 Future Improvements
+
+* SQLite Persistent Memory
+* Vector Database Integration
+* Semantic Search
+* Retrieval-Augmented Generation (RAG)
+* Advanced RAG
+* Tool Calling
+* AI Agent
+* Multi-Agent Systems
+* Conversation Analytics
+* Cloud Deployment
 
 ---
 
@@ -180,7 +333,7 @@ This repository documents the complete learning journey—from a simple CLI chat
 
 Contributions, suggestions, and feedback are welcome.
 
-Feel free to open an issue or submit a pull request if you'd like to improve the project.
+Feel free to open an issue or submit a pull request.
 
 ---
 
@@ -192,6 +345,6 @@ This project is licensed under the **MIT License**.
 
 # ⭐ Support
 
-If you found this project useful, consider giving it a ⭐ on GitHub.
+If you found this project useful, please consider giving it a ⭐ on GitHub.
 
-It motivates future development and helps others discover the project.
+It helps others discover the project and motivates future development.
